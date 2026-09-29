@@ -13,7 +13,7 @@ const SITUATIONS: { text: string; icon: IconName; tone: keyof typeof TONES }[] =
     tone: "rust",
   },
   {
-    text: "Deux membres de votre équipe vous donneraient deux priorités différentes.",
+    text: "Le savoir de votre équipe vit dans la tête des gens, pas dans des process. Quand quelqu'un part, une partie de l'entreprise part avec lui.",
     icon: "diverge",
     tone: "dark",
   },
@@ -23,7 +23,7 @@ const SITUATIONS: { text: string; icon: IconName; tone: keyof typeof TONES }[] =
     tone: "gold",
   },
   {
-    text: "Vos process ont tenu jusqu'à dix personnes. Ils ne tiennent plus à trente.",
+    text: "Vos process tenaient à l'échelle d'une petite équipe. Ils craquent maintenant qu'elle a grandi.",
     icon: "users",
     tone: "dark",
   },
@@ -42,9 +42,14 @@ const SITUATIONS: { text: string; icon: IconName; tone: keyof typeof TONES }[] =
 export function SituationsBand() {
   return (
     <section className="mb-[60px] rounded-band bg-dark px-7 py-[52px] text-dark-text">
-      <h2 className="mb-[34px] max-w-[22ch] font-serif text-[clamp(1.5rem,4vw,2rem)] leading-[1.25] font-medium">
+      <h2 className="mb-4 max-w-[22ch] font-serif text-[clamp(1.5rem,4vw,2rem)] leading-[1.25] font-medium">
         Le symptôme avant le diagnostic
       </h2>
+      <p className="mb-[34px] max-w-[60ch] text-[0.98rem] leading-[1.65] text-dark-muted">
+        Voici quelques signaux qu&apos;on retrouve dans la plupart des
+        structures qui ont dépassé ce stade. Reconnaissez-vous certains
+        d&apos;entre eux ?
+      </p>
 
       <ul className="grid grid-cols-1 gap-4 min-[680px]:grid-cols-2">
         {SITUATIONS.map(({ text, icon, tone }) => (
@@ -59,8 +64,8 @@ export function SituationsBand() {
       </ul>
 
       <p className="mt-[26px] max-w-[60ch] text-[0.98rem] leading-[1.65] text-dark-muted">
-        Ça vous parle si votre structure a dépassé le stade où vous pouvez tout
-        gérer seul. Ce qui manque, c&apos;est quelqu&apos;un pour la structurer.
+        Si ça vous parle, votre structure a dépassé le stade où vous pouvez
+        tout gérer seul. Il vous manque quelqu&apos;un pour la structurer.
       </p>
     </section>
   );

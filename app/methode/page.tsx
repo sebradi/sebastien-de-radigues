@@ -40,7 +40,7 @@ const PRINCIPLES: { title: string; body: string; icon: IconName }[] = [
   },
   {
     title: "Mesurer",
-    body: "Un process est un mindset avant d'être un outil. Mesurer, comprendre, améliorer avec les retours du terrain, même sans logiciel, même offline.",
+    body: "Un process est un mindset avant d'être un outil. Mesurer, comprendre, améliorer avec les retours du terrain.",
     icon: "ruler",
   },
   {
@@ -108,9 +108,12 @@ export default function MethodePage() {
             <p>
               Pendant un an et demi, responsable marketing dans une startup,
               j&apos;ai porté cette même logique sur un département entier
-              plutôt que sur une startup entière. Repérer ce qui, dans le
-              désordre apparent, doit devenir un système. Poser une structure
-              qui tient, pas une usine à gaz.
+              plutôt que sur une startup entière. Mon job a été de créer la
+              structure et les process de zéro : définir le positionnement,
+              construire le funnel, lancer et tester les canaux
+              d&apos;acquisition. L&apos;enjeu n&apos;était pas juste de faire
+              du marketing, c&apos;était de poser un cadre solide pour que ça
+              puisse scaler.
             </p>
           </SectionRow>
         </section>

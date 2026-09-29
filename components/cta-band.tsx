@@ -7,7 +7,7 @@ export function CtaBand() {
     <Container>
       <section className="mb-2 grid grid-cols-1 items-center gap-[30px] rounded-band bg-ink px-[34px] py-[52px] text-paper min-[680px]:grid-cols-[1.1fr_1fr]">
         <h2 className="font-serif text-[clamp(1.5rem,4vw,2rem)] leading-[1.3] font-normal italic">
-          Discutons de votre structure.
+          Discutons de votre entreprise.
         </h2>
         <div>
           <p className="mb-5 max-w-[36ch] text-[0.98rem] leading-[1.65] text-subtle">

@@ -46,12 +46,14 @@ export default function Home() {
               accompagnement qui s&apos;arrête au bord du terrain.
             </p>
             <p>
-              Sept ans dans un startup studio, à aider des startups à passer
-              d&apos;une idée floue à un projet qui tient debout. Un an et demi
-              de plus à la tête d&apos;un département marketing, avec la même
-              logique. Aujourd&apos;hui, Chief of Staff externe, en partenaire
-              opérationnel indépendant. Un point de contact unique, du
-              diagnostic à l&apos;exécution.
+              J&apos;ai passé sept ans dans un startup studio à aider des
+              startups à passer d&apos;une idée floue à un projet qui tient
+              debout. Ensuite, j&apos;ai rejoint l&apos;une de ces startups en
+              tant que responsable marketing où j&apos;ai créé et structuré la
+              stratégie d&apos;acquisition. Aujourd&apos;hui, je mets mes
+              compétences et mon expérience au service de PME en tant que
+              Chief of Staff externe. Je deviens votre partenaire opérationnel
+              indépendant et j&apos;opère du diagnostic à l&apos;exécution.
             </p>
           </SectionRow>
         </section>
