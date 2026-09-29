@@ -31,7 +31,10 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE_NAME,
   jobTitle: "Chief of Staff externe",
+  description:
+    "Chief of Staff externe basé en Belgique : structuration du marketing et des opérations des startups et PME, du diagnostic à l'exécution.",
   url: SITE_URL,
+  image: `${SITE_URL}/images/sebastien-de-radigues.jpg`,
   sameAs: [LINKEDIN_URL],
   address: { "@type": "PostalAddress", addressCountry: "BE" },
   knowsAbout: [

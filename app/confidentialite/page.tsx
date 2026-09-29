@@ -4,7 +4,7 @@ import { Divider } from "@/components/divider";
 import { pageMetadata } from "@/lib/metadata";
 import { LINKEDIN_URL } from "@/lib/site";
 
-const title = "Confidentialité, Sébastien de Radiguès";
+const title = "Confidentialité — Sébastien de Radiguès";
 const description =
   "Comment ce site utilise Google Analytics et traite les données de navigation.";
 

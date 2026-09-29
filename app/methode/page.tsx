@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/container";
 import { CornerMark } from "@/components/corner-mark";
 import { CtaBand } from "@/components/cta-band";
@@ -6,6 +7,7 @@ import { Divider } from "@/components/divider";
 import { IconBadge, type IconName } from "@/components/icon";
 import { SectionRow } from "@/components/section-row";
 import { pageMetadata } from "@/lib/metadata";
+import portrait from "@/public/images/sebastien-de-radigues-portrait.jpg";
 
 const title = "Ma méthode de structuration — Sébastien de Radiguès";
 const description =
@@ -71,13 +73,15 @@ export default function MethodePage() {
         </section>
 
         <section className="grid grid-cols-1 items-start gap-[34px] py-11 min-[680px]:grid-cols-[220px_1fr]">
-          {/* TODO: remplacer par la vraie photo (next/image). */}
           <div className="relative w-full max-w-[220px]">
-            <div className="relative aspect-[4/5] rounded-card border border-line bg-[#EDECE6]">
-              <span className="absolute right-3 bottom-3 left-3 text-[0.72rem] text-muted italic">
-                photo à intégrer
-              </span>
-            </div>
+            <Image
+              src={portrait}
+              alt="Portrait de Sébastien de Radiguès, souriant, en t-shirt vert dans une rue en ville"
+              width={220}
+              height={275}
+              placeholder="blur"
+              className="aspect-[4/5] w-full rounded-card border border-line object-cover"
+            />
             <CornerMark className="absolute -top-2 -left-2 size-6" />
             <CornerMark className="absolute -right-2 -bottom-2 size-6 rotate-180" />
           </div>

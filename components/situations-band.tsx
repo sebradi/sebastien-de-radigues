@@ -14,7 +14,7 @@ const SITUATIONS: { text: string; icon: IconName; tone: keyof typeof TONES }[] =
   },
   {
     text: "Le savoir de votre équipe vit dans la tête des gens, pas dans des process. Quand quelqu'un part, une partie de l'entreprise part avec lui.",
-    icon: "diverge",
+    icon: "brain",
     tone: "dark",
   },
   {

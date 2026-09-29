@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/container";
 import { CtaBand } from "@/components/cta-band";
 import { DomainCard } from "@/components/domain-card";
@@ -7,6 +8,7 @@ import { MethodBanner } from "@/components/method-banner";
 import { SectionRow } from "@/components/section-row";
 import { SituationsBand } from "@/components/situations-band";
 import { pageMetadata } from "@/lib/metadata";
+import portrait from "@/public/images/sebastien-de-radigues.jpg";
 
 const title = "Sébastien de Radiguès — Chief of Staff externe";
 const description =
@@ -45,6 +47,22 @@ export default function Home() {
               équipe à le faire. Pas un conseil qui reste sur le papier. Pas un
               accompagnement qui s&apos;arrête au bord du terrain.
             </p>
+            <figure className="flex items-center gap-4 pt-1">
+              <Image
+                src={portrait}
+                alt="Portrait de Sébastien de Radiguès, souriant, en t-shirt vert dans une rue en ville"
+                width={88}
+                height={88}
+                placeholder="blur"
+                className="size-[88px] shrink-0 rounded-full ring-1 ring-line"
+              />
+              <figcaption className="text-[0.95rem] leading-snug">
+                <span className="block font-serif font-semibold">
+                  Sébastien de Radiguès
+                </span>
+                <span className="text-muted">Chief of Staff externe</span>
+              </figcaption>
+            </figure>
             <p>
               J&apos;ai passé sept ans dans un startup studio à aider des
               startups à passer d&apos;une idée floue à un projet qui tient
