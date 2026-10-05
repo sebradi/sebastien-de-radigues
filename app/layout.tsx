@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Fraunces, Space_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { LINKEDIN_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
+
+// Défini uniquement sur Vercel (Production) : sans ID, rien n'est chargé.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -67,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main>{children}</main>
         <SiteFooter />
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
