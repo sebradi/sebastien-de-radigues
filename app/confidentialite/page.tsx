@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChangeConsentButton } from "@/components/analytics-consent";
 import { Container } from "@/components/container";
 import { Divider } from "@/components/divider";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/confidentialite",
 });
 
-const GA_OPT_OUT_URL = "https://tools.google.com/dlpage/gaoptout";
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 function LinkedInLink() {
   return (
@@ -84,20 +85,21 @@ export default function ConfidentialitePage() {
 
         <Section title="Cookies">
           <p>
-            Google Analytics dépose des cookies pour reconnaître votre
-            navigateur d&apos;une visite à l&apos;autre. Vous pouvez les refuser
-            ou les supprimer à tout moment dans les réglages de votre
-            navigateur, ou installer le{" "}
-            <a
-              href={GA_OPT_OUT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-orange underline-offset-2 hover:text-orange-ink"
-            >
-              module de désactivation officiel de Google Analytics
-            </a>
-            .
+            Les cookies de mesure d&apos;audience (Google Analytics) ne sont
+            déposés qu&apos;après votre consentement, donné via le bandeau
+            affiché lors de votre première visite sur le site.
           </p>
+          <p>
+            Votre choix est conservé dans le stockage local de votre navigateur
+            (localStorage), ce qui évite de vous redemander votre consentement à
+            chaque visite.
+          </p>
+          {GA_ID && (
+            <>
+              <p>Vous pouvez modifier votre choix à tout moment.</p>
+              <ChangeConsentButton />
+            </>
+          )}
         </Section>
 
         <Section title="Durée de conservation">
@@ -116,9 +118,13 @@ export default function ConfidentialitePage() {
           </p>
           <p>
             Ce site est hébergé par Vercel, et son nom de domaine géré via
-            Cloudflare. Ces prestataires techniques peuvent traiter des données
+            OVH Cloud. Ces prestataires techniques peuvent traiter des données
             de connexion standard (adresse IP, journaux serveur) dans le cadre
             normal de l&apos;hébergement, indépendamment de Google Analytics.
+          </p>
+          <p>
+            Les données collectées par Google Analytics peuvent être transférées
+            et traitées aux États-Unis, dans le cadre du Data Privacy Framework.
           </p>
         </Section>
 
@@ -132,7 +138,7 @@ export default function ConfidentialitePage() {
 
         <Section title="Mise à jour de cette page">
           <p>
-            Cette page peut évoluer. Dernière mise à jour : 24 septembre 2026.
+            Cette page peut évoluer. Dernière mise à jour : 5 octobre 2026.
           </p>
         </Section>
       </div>

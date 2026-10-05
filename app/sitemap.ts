@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/methode`, lastModified: LAST_MODIFIED, priority: 0.8 },
     {
       url: `${SITE_URL}/confidentialite`,
-      lastModified: new Date("2026-09-24"),
+      lastModified: new Date("2026-10-05"),
       priority: 0.2,
     },
   ];

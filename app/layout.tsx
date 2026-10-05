@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Fraunces, Space_Grotesk } from "next/font/google";
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { consentDefaultScript } from "@/lib/analytics-consent";
 import { LINKEDIN_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Défini uniquement sur Vercel (Production) : sans ID, rien n'est chargé.
+// Défini uniquement sur Vercel (Production) : sans ID, ni bandeau ni GA.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const fraunces = Fraunces({
@@ -61,6 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${spaceGrotesk.variable} antialiased`}
     >
       <body className="bg-paper font-sans text-ink">
+        {GA_ID && (
+          <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -70,8 +74,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        {GA_ID && <AnalyticsConsent gaId={GA_ID} />}
       </body>
-      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
