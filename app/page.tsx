@@ -1,109 +1,66 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { Container } from "@/components/container";
-import { CtaBand } from "@/components/cta-band";
-import { DomainCard } from "@/components/domain-card";
-import { Hero } from "@/components/hero";
-import { MethodBanner } from "@/components/method-banner";
-import { SectionRow } from "@/components/section-row";
-import { SituationsBand } from "@/components/situations-band";
-import { pageMetadata } from "@/lib/metadata";
-import portrait from "@/public/images/sebastien-de-radigues.jpg";
+import Link from "next/link";
+import { site } from "@/components/site";
+import { projects } from "@/components/projects";
+import { ProjectCard, TagLegend } from "@/components/ProjectCard";
 
-const title = "Sébastien de Radiguès — Chief of Staff externe";
-const description =
-  "Chief of Staff externe basé en Belgique, j'aide les startups et PME à structurer leur marketing et leurs opérations, en stratège et en exécutant.";
-
-export const metadata: Metadata = pageMetadata({
-  title,
-  description,
-  path: "/",
-});
-
-export default function Home() {
+export default function Accueil() {
+  const shown = projects.filter((p) => p.visible !== false);
   return (
     <>
-      <Container>
-        <Hero />
+      <section className="peach">
+        <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center", paddingBlock: "clamp(56px, 8vw, 112px)" }}>
+          <div style={{ flex: "999 1 520px", minWidth: 0 }}>
+            <p className="eyebrow r">{site.owner}</p>
+            <h1 className="display r d1" style={{ fontSize: "clamp(44px, 5.8vw, 92px)" }}>Un projet avance mieux quand on n'est <span className="accent">pas seul</span> à le porter.</h1>
+            <p className="lead r d2" style={{ marginTop: 36, color: "#3B2A20" }}>Depuis 2018, j'épaule des entrepreneurs et des dirigeants sur le business, le marketing et l'organisation. Et quand il faut, je mets les mains dedans.</p>
+            <p className="signature r d3">Sébastien</p>
+          </div>
+          <img src="/sebastien-de-radigues-portrait.jpg" alt="Portrait de Sébastien de Radiguès, souriant, en t-shirt vert dans une rue en ville" width={600} height={750} loading="eager" className="r d3" style={{ flex: "1 1 300px", maxWidth: 400, width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 24, background: "var(--peach-deep)" }} />
+        </div>
+      </section>
 
-        <section className="space-y-[34px] py-11">
-          <SectionRow icon="sparkle" title="Le point de bascule">
-            <p>
-              Vous avez construit votre entreprise brique par brique, sans plan
-              précis. Ça a tenu, jusqu&apos;à un certain point.
-            </p>
-          </SectionRow>
-          <SectionRow icon="circlePlus" title="Ce que ça coûte">
-            <p>
-              Vous passez vos journées à éteindre des urgences plutôt
-              qu&apos;à avancer. Toutes les décisions reviennent vers vous,
-              faute de structure. Le recul pour changer ça, vous ne
-              l&apos;avez plus.
-            </p>
-          </SectionRow>
-          <SectionRow icon="cross" title="Mon rôle">
-            <p>
-              Je pense la stratégie et je l&apos;exécute, ou je forme votre
-              équipe à le faire. Pas un conseil qui reste sur le papier. Pas un
-              accompagnement qui s&apos;arrête au bord du terrain.
-            </p>
-            <figure className="flex items-center gap-4 pt-1">
-              <Image
-                src={portrait}
-                alt="Portrait de Sébastien de Radiguès, souriant, en t-shirt vert dans une rue en ville"
-                width={88}
-                height={88}
-                placeholder="blur"
-                className="size-[88px] shrink-0 rounded-full ring-1 ring-line"
-              />
-              <figcaption className="text-[0.95rem] leading-snug">
-                <span className="block font-serif font-semibold">
-                  Sébastien de Radiguès
-                </span>
-                <span className="text-muted">Chief of Staff externe</span>
-              </figcaption>
-            </figure>
-            <p>
-              J&apos;ai passé sept ans dans un startup studio à aider des
-              startups à passer d&apos;une idée floue à un projet qui tient
-              debout. Ensuite, j&apos;ai rejoint l&apos;une de ces startups en
-              tant que responsable marketing où j&apos;ai créé et structuré la
-              stratégie d&apos;acquisition. Aujourd&apos;hui, je mets mes
-              compétences et mon expérience au service de PME en tant que
-              Chief of Staff externe. Je deviens votre partenaire opérationnel
-              indépendant et j&apos;opère du diagnostic à l&apos;exécution.
-            </p>
-          </SectionRow>
-        </section>
+      <section className="wrap section">
+        <p className="eyebrow rv">Aujourd'hui</p>
+        <h2 className="h2 rv">Deux façons de travailler ensemble.</h2>
+        <div className="ways">
+          <div className="way way-main rv">
+            <span className="chip" style={{ alignSelf: "flex-start" }}>Activité principale</span>
+            <h3 className="way-t">Trouver des clients</h3>
+            <p>Vous êtes bon dans votre métier, mais vos clients arrivent au hasard du bouche-à-oreille. Je cherche ce qui vous en amène de nouveaux, en testant plutôt qu'en promettant. Puis je le pilote pour vous.</p>
+            <a href={site.marketingUrl} className="way-link">Découvrir {site.marketingName} →</a>
+          </div>
+          <div className="way way-alt rv">
+            <span className="chip" style={{ alignSelf: "flex-start", background: "var(--ground)", color: "var(--ink)", boxShadow: "inset 0 0 0 1px var(--ink)" }}>Bras droit · Chief of Staff</span>
+            <h3 className="way-t">Épauler un dirigeant</h3>
+            <p style={{ color: "var(--body)" }}>Tout passe par vous et les sujets importants n'avancent pas assez vite. Je les prends en main à vos côtés, du business à l'organisation.</p>
+            <Link href="/chief-of-staff/" className="way-link">En savoir plus →</Link>
+          </div>
+        </div>
+      </section>
 
-        <SituationsBand />
+      <section className="grey section" id="projets" style={{ scrollMarginTop: 24 }}>
+        <div className="wrap">
+          <p className="eyebrow rv">Aux côtés d'autres</p>
+          <h2 className="h2 rv" style={{ marginBottom: 28 }}>Des projets portés par d'autres. <span className="accent-text">Avec moi à leurs côtés.</span></h2>
+          <p className="lead rv" style={{ marginBottom: 36 }}>À chaque fois, quelqu'un porte une idée. Mon rôle : l'aider à avancer, là où ça bloque.</p>
+          <TagLegend />
+          <div className="grid-2">
+            {shown.map((p) => (
+              <div key={p.name} className={p.children?.length ? "pj-wide" : undefined} style={{ display: "grid" }}>
+                <ProjectCard p={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <section className="grid grid-cols-1 gap-5 pt-2 pb-11 min-[680px]:grid-cols-2">
-          <DomainCard
-            icon="send"
-            title="Votre marketing produit-il des résultats, ou seulement du contenu ?"
-          >
-            Une équipe marketing sans direction claire travaille beaucoup et
-            avance peu. Je pose une stratégie, je structure ce qui manque,
-            j&apos;exécute ou je transmets, ponctuellement ou en format
-            fractionné.
-          </DomainCard>
-          <DomainCard
-            icon="gear"
-            title="Vos process tiennent-ils encore la croissance que vous visez ?"
-          >
-            Une organisation qui grandit sans revoir ses process ne ralentit pas
-            progressivement. Elle craque d&apos;un coup. Je clarifie les
-            responsabilités, je repère les points de friction avant qu&apos;ils
-            ne coûtent cher. J&apos;intègre l&apos;IA là où elle change
-            l&apos;équation.
-          </DomainCard>
-        </section>
-
-        <MethodBanner />
-      </Container>
-
-      <CtaBand />
+      <section className="dark section">
+        <div className="narrow">
+          <h2 className="h2 rv" style={{ marginBottom: 28, fontSize: "clamp(38px, 4.6vw, 68px)" }}>On en parle ?</h2>
+          <p className="lead rv" style={{ fontSize: 19, lineHeight: 1.55, maxWidth: 680 }}>Un projet, une question ou l'envie d'échanger : le plus simple, c'est de m'écrire.</p>
+          <div className="cta-row"><a href={site.linkedin} className="btn btn-light">M'écrire sur LinkedIn →</a></div>
+        </div>
+      </section>
     </>
   );
 }

@@ -1,17 +1,14 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { site } from "@/components/site";
 
-// À mettre à jour quand le contenu d'une page change.
-const LAST_MODIFIED = new Date("2026-09-23");
+export const dynamic = "force-static";
+
+const pages: [string, number][] = [
+  ["/", 1],
+  ["/chief-of-staff/", 0.9],
+  ["/confidentialite/", 0.2],
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: SITE_URL, lastModified: LAST_MODIFIED, priority: 1 },
-    { url: `${SITE_URL}/methode`, lastModified: LAST_MODIFIED, priority: 0.8 },
-    {
-      url: `${SITE_URL}/confidentialite`,
-      lastModified: new Date("2026-10-05"),
-      priority: 0.2,
-    },
-  ];
+  return pages.map(([path, priority]) => ({ url: `${site.url}${path}`, lastModified: new Date(), priority }));
 }

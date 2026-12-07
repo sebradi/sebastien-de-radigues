@@ -1,80 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Space_Grotesk } from "next/font/google";
-import { AnalyticsConsent } from "@/components/analytics-consent";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { consentDefaultScript } from "@/lib/analytics-consent";
-import { LINKEDIN_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+import "@fontsource-variable/inter-tight";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/caveat/600.css";
 import "./globals.css";
-
-// Défini uniquement sur Vercel (Production) : sans ID, ni bandeau ni GA.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Consent from "@/components/Consent";
+import { site } from "@/components/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME, url: LINKEDIN_URL }],
-  openGraph: { siteName: SITE_NAME, type: "website", locale: "fr_BE" },
-  twitter: { card: "summary_large_image" },
+  metadataBase: new URL(site.url),
+  title: { default: `${site.owner} · Marketing digital et bras droit de dirigeants`, template: `%s · ${site.owner}` },
+  description: "Depuis 2018, j'épaule des entrepreneurs et des dirigeants sur le business, le marketing et l'organisation. Basé entre Namur et le Brabant wallon.",
+  alternates: { canonical: "/" },
+  applicationName: site.owner,
+  authors: [{ name: site.owner, url: site.linkedin }],
+  openGraph: { locale: "fr_BE", type: "website", siteName: site.owner, images: ["/sebastien-de-radigues.jpg"] },
+  robots: { index: true, follow: true },
 };
 
-const personJsonLd = {
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
+
+const person = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: SITE_NAME,
-  jobTitle: "Chief of Staff externe",
-  description:
-    "Chief of Staff externe basé en Belgique : structuration du marketing et des opérations des startups et PME, du diagnostic à l'exécution.",
-  url: SITE_URL,
-  image: `${SITE_URL}/images/sebastien-de-radigues.jpg`,
-  sameAs: [LINKEDIN_URL],
-  address: { "@type": "PostalAddress", addressCountry: "BE" },
-  knowsAbout: [
-    "Structuration opérationnelle",
-    "Marketing",
-    "Operations",
-    "Chief of Staff",
-  ],
+  name: site.owner,
+  url: site.url,
+  image: `${site.url}/sebastien-de-radigues.jpg`,
+  jobTitle: "Consultant en marketing digital et bras droit de dirigeants (Chief of Staff)",
+  description: "Depuis 2018, j'épaule des entrepreneurs et des dirigeants sur le business, le marketing et l'organisation : startup studio Make it Studio, responsable marketing chez Boh Technologies, aujourd'hui indépendant.",
+  address: { "@type": "PostalAddress", addressRegion: "Namur et Brabant wallon", addressCountry: "BE" },
+  knowsAbout: ["Marketing digital", "Go-to-market", "Chief of Staff", "Lancement de startups", "Organisation d'entreprise"],
+  sameAs: [site.linkedin, site.marketingUrl],
 };
 
-export const viewport: Viewport = {
-  viewportFit: "cover",
-  themeColor: "#F8F8F5",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="fr"
-      className={`${fraunces.variable} ${spaceGrotesk.variable} antialiased`}
-    >
-      <body className="bg-paper font-sans text-ink">
-        {GA_ID && (
-          <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
-        )}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
-        {GA_ID && <AnalyticsConsent gaId={GA_ID} />}
+    <html lang="fr">
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+        <a href="#contenu" style={{ position: "absolute", left: -9999 }}>Aller au contenu</a>
+        <Header />
+        <main id="contenu">{children}</main>
+        <Footer />
+        <Consent />
       </body>
     </html>
   );
