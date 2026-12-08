@@ -8,6 +8,6 @@ export const site = {
   marketingName: "mon site marketing",
   // Identifiant Google Analytics 4 (G-XXXXXXX). Vide = pas de mesure ni de bandeau cookies.
   gaId: "",
-  host: "statichost.eu, exploité par Variable Object Assignment, c/o Knackeriet, Sankt Paulsgatan 25, 118 48 Stockholm, Suède. Contact : hello@statichost.eu",
-  updated: "7 décembre 2026",
+  host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Contact : privacy@vercel.com",
+  updated: "8 décembre 2026",
 };
